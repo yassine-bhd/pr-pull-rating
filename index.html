@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The P/R Pull Rating Calculator</title>
+<meta name="description" content="Rate the maximum available pull of any car and engine combination. P/R Pull Rating Standard v1.0 by Yassine Benhaddouche (Yassine BHD).">
+<style>
+  :root{--bg:#0b0f17;--card:#121a29;--line:#24314a;--text:#eef2f8;--muted:#9fb0c7;--accent:#ffb020}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 50% -10%,#1b2a47,var(--bg));color:var(--text)}
+  main{max-width:760px;margin:0 auto;padding:28px 18px 48px}
+  h1{font-size:2rem;line-height:1.1;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 22px;line-height:1.5}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  label{display:block;font-weight:650;margin:14px 0 6px}
+  .row{display:grid;grid-template-columns:1fr 110px;gap:10px}
+  input,select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#0d1422;color:var(--text);font-size:1.05rem}
+  input:focus,select:focus{outline:2px solid var(--accent);border-color:transparent}
+  .examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  button{border:1px solid var(--line);background:#0d1422;color:var(--text);padding:9px 12px;border-radius:999px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  .result{text-align:center;padding:24px 10px 8px}
+  .rating{font-size:4.6rem;font-weight:850;letter-spacing:-.04em;line-height:1}
+  .meaning{font-size:1.25rem;font-weight:700;margin-top:8px}
+  .detail{color:var(--muted);margin-top:8px;line-height:1.5}
+  .scale{margin:24px 0 6px}
+  .bar{position:relative;height:18px;border-radius:999px;background:linear-gradient(90deg,#7f1d1d 0%,#dc2626 14%,#f97316 28%,#facc15 42%,#84cc16 56%,#22c55e 66%,#06b6d4 76%,#3b82f6 85%,#8b5cf6 93%,#ec4899 100%)}
+  .marker{position:absolute;top:-6px;width:4px;height:30px;background:#fff;border-radius:4px;box-shadow:0 0 0 2px rgba(0,0,0,.45);transform:translateX(-50%);transition:left .25s ease}
+  .ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem;margin-top:8px}
+  .bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-top:20px}
+  .band{border:1px solid var(--line);border-radius:12px;padding:10px;background:#0d1422}
+  .band b{display:block}
+  .band span{color:var(--muted);font-size:.9rem}
+  .note{color:var(--muted);line-height:1.6;margin-top:20px}
+  a{color:#7dd3fc}
+  footer{color:var(--muted);text-align:center;margin-top:26px;line-height:1.6}
+  code{color:#fde68a}
+</style>
+</head>
+<body>
+<main>
+  <h1>The P/R Pull Rating</h1>
+  <p class="sub">One buyer-readable number for the <b>maximum pull available</b> from an exact car and engine combination at optimal revs. Enter peak power and kerb weight.</p>
+
+  <section class="card" aria-label="P/R calculator">
+    <label for="power">Peak power</label>
+    <div class="row">
+      <input id="power" type="number" inputmode="decimal" min="1" step="any" value="160">
+      <select id="unit" aria-label="Power unit">
+        <option value="ps" selected>PS</option>
+        <option value="hp">hp</option>
+        <option value="kw">kW</option>
+      </select>
+    </div>
+
+    <label for="weight">Kerb weight (kg)</label>
+    <input id="weight" type="number" inputmode="decimal" min="1" step="any" value="1345">
+
+    <div class="examples">
+      <button type="button" data-power="160" data-weight="1345">Megane 1.3 TCe 160</button>
+      <button type="button" data-power="75" data-weight="1090">Clio 1.2 75</button>
+      <button type="button" data-power="1020" data-weight="2162">Model S Plaid</button>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="rating" id="rating">P5.9</div>
+      <div class="meaning" id="meaning">Secure</div>
+      <div class="detail" id="detail"></div>
+    </div>
+
+    <div class="scale" aria-hidden="true">
+      <div class="bar"><div class="marker" id="marker"></div></div>
+      <div class="ticks"><span>P0</span><span>P3 min</span><span>P4 secure</span><span>P6 strong</span><span>P10</span><span>R5</span></div>
+    </div>
+
+    <div class="bands">
+      <div class="band"><b>Below P1</b><span>Below minimum</span></div>
+      <div class="band"><b>P1–P2</b><span>Weak</span></div>
+      <div class="band"><b>P3</b><span>Minimum acceptable</span></div>
+      <div class="band"><b>P4–P5</b><span>Secure</span></div>
+      <div class="band"><b>P6–P7</b><span>Strong</span></div>
+      <div class="band"><b>P8–P10</b><span>Very strong</span></div>
+      <div class="band"><b>R1–R5</b><span>Racing</span></div>
+    </div>
+
+    <p class="note">Formula: <code>x = 100 × peak power (PS) / kerb weight (kg)</code>. If <code>x ≤ 16</code>, <code>P = x − 6</code>. If <code>x &gt; 16</code>, <code>R = log<sub>1.25</sub>(x / 16)</code>, so each R step multiplies power-to-weight by 1.25.</p>
+    <p class="note">The rating describes available pull at optimal revs, for example overtaking after a downshift or automatic kickdown. It does not describe low-rev effortlessness, launch traction, handling, top speed or efficiency.</p>
+  </section>
+
+  <footer>
+    Standard v1.0 by Yassine Benhaddouche (Yassine BHD)<br>
+    DOI: <a href="https://doi.org/10.5281/zenodo.25766698">10.5281/zenodo.25766698</a> · CC BY 4.0
+  </footer>
+</main>
+<script>
+const powerEl=document.getElementById('power');
+const unitEl=document.getElementById('unit');
+const weightEl=document.getElementById('weight');
+const ratingEl=document.getElementById('rating');
+const meaningEl=document.getElementById('meaning');
+const detailEl=document.getElementById('detail');
+const markerEl=document.getElementById('marker');
+const toPS={ps:1,hp:1.013869665,kw:1.359621617};
+
+function meaningFor(x,p,r){
+  if(x>16){
+    if(r>5) return 'Racing, beyond R5';
+    return 'Racing class R'+Math.max(1,Math.ceil(r));
+  }
+  if(p<1) return 'Below minimum';
+  if(p<3) return 'Weak';
+  if(p<4) return 'Minimum acceptable';
+  if(p<6) return 'Secure';
+  if(p<8) return 'Strong';
+  return 'Very strong';
+}
+function markerLeft(x){
+  let pct;
+  if(x<=16){ pct=((x-6)/10)*66; }
+  else{ pct=66+(Math.log(x/16)/Math.log(48.8/16))*34; }
+  return Math.max(0,Math.min(100,pct))+'%';
+}
+function update(){
+  const power=parseFloat(powerEl.value)*toPS[unitEl.value];
+  const weight=parseFloat(weightEl.value);
+  if(!isFinite(power)||!isFinite(weight)||power<=0||weight<=0){
+    ratingEl.textContent='—'; meaningEl.textContent='Enter power and kerb weight'; detailEl.textContent=''; markerEl.style.left='0%'; return;
+  }
+  const x=100*power/weight;
+  let rating,p=null,r=null;
+  if(x<=16){ p=x-6; rating='P'+p.toFixed(1); }
+  else{ r=Math.log(x/16)/Math.log(1.25); rating='R'+r.toFixed(1); }
+  ratingEl.textContent=rating;
+  meaningEl.textContent=meaningFor(x,p,r);
+  detailEl.textContent=power.toFixed(0)+' PS / '+weight.toFixed(0)+' kg = '+x.toFixed(2)+'% power-to-weight ('+(power/(weight/1000)).toFixed(0)+' PS/tonne)';
+  markerEl.style.left=markerLeft(x);
+}
+[powerEl,unitEl,weightEl].forEach(el=>el.addEventListener('input',update));
+document.querySelectorAll('[data-power]').forEach(btn=>btn.addEventListener('click',()=>{
+  powerEl.value=btn.dataset.power; weightEl.value=btn.dataset.weight; unitEl.value='ps'; update();
+}));
+update();
+</script>
+</body>
+</html>

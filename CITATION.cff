@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use the P/R Pull Rating, please cite it as below."
+title: "The P/R Pull Rating: Standard Version 1.0"
+version: "1.0"
+date-released: "2026-12-29"
+authors:
+  - family-names: "Benhaddouche"
+    given-names: "Yassine"
+    alias: "Yassine BHD"
+license: "CC-BY-4.0"
+keywords:
+  - power-to-weight ratio
+  - automotive performance rating
+  - car buying
+  - overtaking performance
+  - pull rating
+abstract: "A buyer-readable rating of the maximum pull available from an exact car and engine combination at optimal revs."

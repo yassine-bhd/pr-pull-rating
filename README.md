@@ -6,6 +6,8 @@ A buyer-readable rating of the maximum pull available from a car and engine comb
 
 Horsepower alone does not tell a buyer how strongly a car will pull. The same 160 PS engine can be strong in a light hatchback and only adequate in a heavy SUV. The P/R Pull Rating converts peak power and kerb weight into one simple number.
 
+**Calculator:** https://yassine-bhd.github.io/pr-pull-rating/
+
 ## Formula
 
 Let `x = 100 * peak power (PS) / kerb weight (kg)`.

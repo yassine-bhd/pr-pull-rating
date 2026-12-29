@@ -7,6 +7,8 @@ authors:
   - family-names: "Benhaddouche"
     given-names: "Yassine"
     alias: "Yassine BHD"
+doi: "10.5281/zenodo.25766698"
+repository-code: "https://github.com/yassine-bhd/pr-pull-rating"
 license: "CC-BY-4.0"
 keywords:
   - power-to-weight ratio

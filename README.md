@@ -37,10 +37,14 @@ The rating describes **available pull at optimal revs**, for example overtaking 
 
 ## Standard
 
-See `PR_Pull_Rating_Standard_v1.0.pdf` for measurement rules, expected figures, validation summary and limitations.
+Repository: https://github.com/yassine-bhd/pr-pull-rating
+
+DOI: https://doi.org/10.5281/zenodo.25766698
+
+See `PR-Pull-Rating-Standard-v1.0.pdf` for measurement rules, expected figures, validation summary and limitations.
 
 ## Licence
 
 Creative Commons Attribution 4.0 International (CC BY 4.0). Manufacturers, journalists and websites may use the scale with attribution.
 
-Suggested citation: Benhaddouche, Yassine (Yassine BHD) (2026). *The P/R Pull Rating: Standard Version 1.0.* DOI: [insert DOI].
+Suggested citation: Benhaddouche, Yassine (Yassine BHD) (2026). *The P/R Pull Rating: Standard Version 1.0.* DOI: [10.5281/zenodo.25766698](https://doi.org/10.5281/zenodo.25766698).
